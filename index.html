@@ -240,7 +240,7 @@ body::before{background:radial-gradient(ellipse at 8% 7%,rgba(103,220,145,.16),t
 
   <section class="wrap" id="about">
     <div class="about-card">
-      <div class="about-avatar"><img src="img/saad_mascot.jpg" alt="Saad's illustrated mascot"></div>
+      <div class="about-avatar"><img src="saad_mascot.jpg" alt="Saad's illustrated mascot"></div>
       <div><p class="name">A little about my work</p><h2>Clear ideas. Strong visuals. Finished edits.</h2></div>
       <p class="about-copy">I create motion design and video edits for product launches, social campaigns, gaming creators, and explainers. From shaping the visual direction to polishing the final cut, I focus on making each piece easy to follow and memorable.</p>
       <div class="about-tags"><span>Motion design</span><span>Video editing</span><span>Social content</span><span>Product storytelling</span></div>
@@ -253,11 +253,11 @@ body::before{background:radial-gradient(ellipse at 8% 7%,rgba(103,220,145,.16),t
       <div class="box">
         <h3>Technical Skills</h3>
         <ul class="skill-list">
-          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="img/logos/pr.svg" alt="Premiere Pro"><span>Adobe Premiere Pro</span></span><span class="lvl adv">Advanced</span></li>
-          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="img/logos/ps.svg" alt="Photoshop"><span>Adobe Photoshop</span></span><span class="lvl adv">Advanced</span></li>
-          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="img/logos/ae.svg" alt="After Effects"><span>Adobe After Effects</span></span><span class="lvl">Intermediate</span></li>
-          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="img/logos/davinci.png" alt="DaVinci Resolve"><span>DaVinci Resolve</span></span><span class="lvl">Intermediate</span></li>
-          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="img/logos/blender.svg" alt="Blender"><span>Blender</span></span><span class="lvl">Basic</span></li>
+          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="pr.svg" alt="Premiere Pro"><span>Adobe Premiere Pro</span></span><span class="lvl adv">Advanced</span></li>
+          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="ps.svg" alt="Photoshop"><span>Adobe Photoshop</span></span><span class="lvl adv">Advanced</span></li>
+          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="ae.svg" alt="After Effects"><span>Adobe After Effects</span></span><span class="lvl">Intermediate</span></li>
+          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="davinci.png" alt="DaVinci Resolve"><span>DaVinci Resolve</span></span><span class="lvl">Intermediate</span></li>
+          <li class="skill-item"><span class="sk-left"><img class="app-ico" src="blender.svg" alt="Blender"><span>Blender</span></span><span class="lvl">Basic</span></li>
         </ul>
       </div>
       <div class="box">
@@ -284,7 +284,7 @@ body::before{background:radial-gradient(ellipse at 8% 7%,rgba(103,220,145,.16),t
 
   <section class="wrap" id="contact">
     <div class="contact-card">
-      <div class="contact-photo"><img src="img/saad_mascot.jpg" alt="Saad Saifi portrait"></div>
+      <div class="contact-photo"><img src="saad_mascot.jpg" alt="Saad Saifi portrait"></div>
       <div>
         <p class="name">Let's Work Together</p>
         <h2>Have a launch or edit in mind?</h2>
@@ -302,9 +302,9 @@ body::before{background:radial-gradient(ellipse at 8% 7%,rgba(103,220,145,.16),t
 <footer><span>Saad Saifi · SaaS Motion &amp; Video Editing</span><span>Available for launch films &amp; monthly retainers</span></footer>
 <dialog id="box" aria-label="Video"><button type="button" id="shut">Close</button><video id="full" controls playsinline loop></video></dialog>
 <script src="videos.js"></script>
-<script src="saas/saas.js"></script>
-<script src="reels/reels.js"></script>
-<script src="gaming/gaming.js"></script>
+<script src="saas.js"></script>
+<script src="reels.js"></script>
+<script src="gaming.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id), hero = $("hero"), grid = $("grid"), box = $("box"), full = $("full"), tabs = $("tabs");
@@ -334,15 +334,11 @@ let held = false, at = 0, activeCat = "all", heroVisible = false, heroWantsSound
 const seen = new Set(), quiet = () => held || box.open;
 const go = (v) => { v.muted = !soundEnabled || !v.dataset.loud; const p = v.play(); if (p) p.catch(() => {}); };
 
-const mediaPath = (id, suffix) => {
-  const clip = id.includes("/") ? id : `media/${id}`;
-  return suffix === ".mp4" ? `${clip}-clip.mp4` : `${clip}${suffix}`;
-};
-const imgPath = (id) => id.includes("/") ? `${id}.jpg` : `img/${id}.jpg`;
+const flatName = (id) => id.split("/").pop();
+const mediaPath = (id, suffix) => `${flatName(id)}-clip${suffix}`;
+const imgPath = (id) => `${flatName(id)}.jpg`;
 const previewPath = (id) => {
-  const short = new Set(["pulsepay", "encompass", "talvo", "kova", "loop", "goosebumps", "wrinkle", "villas", "reels/christmas", "reels/paithani", "gaming/minecraft"]);
-  if (id.includes("/")) return short.has(id) ? `${id}-s.mp4` : `${id}.mp4`;
-  return `media/${id}${short.has(id) ? "-s" : ""}.mp4`;
+  return `${flatName(id)}-s.mp4`;
 };
 
 const eye = new IntersectionObserver((es) => es.forEach(({target: v, isIntersecting}) => {
